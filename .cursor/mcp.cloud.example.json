@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "feishu-remote-mcp": {
+      "url": "https://mcp.feishu.cn/mcp",
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Lark-MCP-UAT": "<粘贴有效的 user_access_token，以 u- 开头>",
+        "X-Lark-MCP-Allowed-Tools": "fetch-doc,search-doc,list-docs,create-doc,update-doc,get-comments,add-comments,search-user,get-user,fetch-file"
+      }
+    }
+  }
+}
