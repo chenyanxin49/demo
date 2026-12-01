@@ -9,13 +9,19 @@
         "-a",
         "${env:FEISHU_APP_ID}",
         "-s",
-        "${env:FEISHU_APP_SECRET}"
-      ]
+        "${env:FEISHU_APP_SECRET}",
+        "-m",
+        "stdio"
+      ],
+      "env": {
+        "NPM_CONFIG_PREFIX": ""
+      }
     },
     "feishu-doc-mcp": {
       "command": "bash",
       "args": ["${workspaceFolder}/tools/feishu-doc-mcp/run.sh"],
       "env": {
+        "NPM_CONFIG_PREFIX": "",
         "FEISHU_APP_ID": "${env:FEISHU_APP_ID}",
         "FEISHU_APP_SECRET": "${env:FEISHU_APP_SECRET}",
         "FEISHU_USER_ACCESS_TOKEN": "${env:FEISHU_USER_ACCESS_TOKEN}",

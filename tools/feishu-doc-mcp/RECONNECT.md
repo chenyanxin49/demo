@@ -1,5 +1,38 @@
 # 重新对接飞书 MCP
 
+## Cursor 升级后 lark-mcp 突然不可用（最常见）
+
+Cursor 新版本有已知问题：用 `npx` 启动 MCP 时，npm 会错误指向  
+`/Applications/Cursor.app/Contents/Resources/app/resources/lib`，导致 MCP 红灯/断开。  
+**lark-mcp 包本身没坏**，是 Cursor 启动 `npx` 的方式变了。
+
+### 修复（二选一，推荐都加上）
+
+1. 在 `~/.cursor/mcp.json` 的 `lark-mcp` 里加：
+
+```json
+"env": { "NPM_CONFIG_PREFIX": "" }
+```
+
+2. 把 `command` 从 `npx` 改成系统绝对路径（终端执行 `command -v npx` 查看）：
+
+```json
+{
+  "mcpServers": {
+    "lark-mcp": {
+      "command": "/usr/local/bin/npx",
+      "args": ["-y", "@larksuiteoapi/lark-mcp", "mcp", "-a", "cli_xxx", "-s", "xxx", "-m", "stdio"],
+      "env": { "NPM_CONFIG_PREFIX": "" }
+    }
+  }
+}
+```
+
+然后 **完全退出并重启 Cursor**（不是只关窗口）。  
+可在 Output → `MCP Logs` 确认是否还有 `resources/lib` / `ENOENT`。
+
+参考模板：`.cursor/mcp.cursor-upgrade-fix.example.json`
+
 ## 本地 Cursor（推荐）
 
 1. 写入凭证（用你原来可用的 App ID / Secret）：

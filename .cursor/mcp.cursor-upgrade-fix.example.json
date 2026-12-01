@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "lark-mcp": {
+      "command": "/usr/local/bin/npx",
+      "args": [
+        "-y",
+        "@larksuiteoapi/lark-mcp",
+        "mcp",
+        "-a",
+        "cli_你的AppID",
+        "-s",
+        "你的AppSecret",
+        "-m",
+        "stdio"
+      ],
+      "env": {
+        "NPM_CONFIG_PREFIX": ""
+      }
+    }
+  }
+}
