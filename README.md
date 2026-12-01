@@ -7,24 +7,38 @@
 
 本仓库提供：
 
-1. `tools/feishu-doc-mcp`：本地 MCP，工具名 `open_feishu_doc` / `resolve_feishu_doc`
-2. `.cursor/mcp.json`：Cursor 项目 MCP 配置（用户身份 + 文档工具集）
-3. `.cursor/mcp.cloud.example.json`：Cloud Agent 可用的飞书远程 HTTP MCP 示例
+1. `tools/feishu-doc-mcp`：本地 MCP（`open_feishu_doc` / `resolve_feishu_doc`），自动处理 wiki→docx
+2. `.cursor/mcp.json`：项目级新配置 = `feishu-doc-mcp` + 官方 `lark-mcp`（`--oauth` + `user_access_token` + 文档工具）
+3. `.cursor/mcp.global.example.json`：可粘贴到本机 `~/.cursor/mcp.json` 的模板
+4. `.cursor/mcp.cloud.example.json`：Cloud Agent HTTP MCP 模板
 
-### 本地 Cursor
+### 本地 Cursor（把旧配置迁到新方法）
+
+旧配置通常是：
+
+```json
+{
+  "mcpServers": {
+    "lark-mcp": {
+      "command": "npx",
+      "args": ["-y", "@larksuiteoapi/lark-mcp", "mcp", "-a", "cli_xxx", "-s", "xxx"]
+    }
+  }
+}
+```
+
+改为使用本仓库 `.cursor/mcp.json`（已按新方法写好），并导出原 App 凭证：
 
 ```bash
-cd tools/feishu-doc-mcp && npm install
-export FEISHU_APP_ID=...
-export FEISHU_APP_SECRET=...
-# 知识库建议再配：
-export FEISHU_USER_ACCESS_TOKEN=...
-# 或：
+export FEISHU_APP_ID=cli_xxx          # 用你旧 mcp.json 里的 -a
+export FEISHU_APP_SECRET=xxx          # 用你旧 mcp.json 里的 -s
 npx -y @larksuiteoapi/lark-mcp login -a "$FEISHU_APP_ID" -s "$FEISHU_APP_SECRET"
 ```
 
 应用需开通（用户身份优先）：`docx:document` / `docx:document:readonly`、`wiki:wiki` / `wiki:wiki:readonly`。  
 重定向 URL 增加：`http://localhost:3000/callback`。
+
+打开知识库文档时优先用工具：`open_feishu_doc`。
 
 ### Cloud Agent
 

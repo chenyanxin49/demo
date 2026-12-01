@@ -7,6 +7,17 @@
         "X-Lark-MCP-UAT": "<粘贴有效的 user_access_token，以 u- 开头>",
         "X-Lark-MCP-Allowed-Tools": "fetch-doc,search-doc,list-docs,create-doc,update-doc,get-comments,add-comments,search-user,get-user,fetch-file"
       }
+    },
+    "feishu-doc-mcp": {
+      "command": "bash",
+      "args": ["${workspaceFolder}/tools/feishu-doc-mcp/run.sh"],
+      "env": {
+        "FEISHU_APP_ID": "<你的 App ID>",
+        "FEISHU_APP_SECRET": "<你的 App Secret>",
+        "FEISHU_USER_ACCESS_TOKEN": "<可选，知识库建议填 u-...>",
+        "FEISHU_TOKEN_MODE": "auto",
+        "FEISHU_DOMAIN": "https://open.feishu.cn"
+      }
     }
   }
 }
