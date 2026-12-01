@@ -14,6 +14,7 @@
       "env": {
         "FEISHU_APP_ID": "<FEISHU_APP_ID>",
         "FEISHU_APP_SECRET": "<FEISHU_APP_SECRET>",
+        "FEISHU_LARK_MCP_OAUTH": "1",
         "NPM_CONFIG_PREFIX": ""
       }
     },
@@ -23,7 +24,6 @@
       "env": {
         "FEISHU_APP_ID": "<FEISHU_APP_ID>",
         "FEISHU_APP_SECRET": "<FEISHU_APP_SECRET>",
-        "FEISHU_USER_ACCESS_TOKEN": "<可选 u-...>",
         "FEISHU_TOKEN_MODE": "auto",
         "FEISHU_DOMAIN": "https://open.feishu.cn",
         "NPM_CONFIG_PREFIX": ""

@@ -1,25 +1,21 @@
 # demo
 
-## 飞书 MCP（Cursor 升级后修复 + 重连）
+## 飞书 MCP（授权模式，兼容 Cursor 升级）
 
-详细步骤：`tools/feishu-doc-mcp/RECONNECT.md`
-
-### 本机能做的最快修复
+和以前一样走 **OAuth 授权模式**（`--oauth` + `user_access_token`）。  
+Cursor 升级后唯一额外变化：不要再让 Cursor 直接跑 `npx`，改用仓库启动器。
 
 ```bash
-export FEISHU_APP_ID=cli_xxx          # 你原来可用的 App ID
-export FEISHU_APP_SECRET=xxx          # 你原来可用的 App Secret
-bash tools/feishu-doc-mcp/generate-global-mcp.sh
+# App ID/Secret 填你以前 mcp.json 里的那一对
+export FEISHU_APP_ID=cli_xxx
+export FEISHU_APP_SECRET=xxx
+
+# 1) 浏览器授权（和以前 login 一样）
 bash tools/feishu-doc-mcp/reconnect.sh
+
+# 2) 生成可粘贴的全局 MCP 配置（已含 --oauth）
+bash tools/feishu-doc-mcp/generate-global-mcp.sh
+# 合并进 ~/.cursor/mcp.json 后，完全退出并重启 Cursor
 ```
 
-然后把生成的 `~/.cursor/mcp.feishu.generated.json` 合并进 `~/.cursor/mcp.json`，**完全退出并重启 Cursor**。
-
-项目 `.cursor/mcp.json` 已改为通过 bash 启动器运行（避开 Cursor 新版 `npx` 路径 bug）：
-
-- `lark-mcp` → `tools/feishu-doc-mcp/launch-lark-mcp.sh`
-- `feishu-doc-mcp` → `tools/feishu-doc-mcp/run.sh`（wiki 链接先解析再读）
-
-### Cloud Agent
-
-按 `.cursor/mcp.cloud.example.json` 在 [cursor.com/agents](https://cursor.com/agents) 添加 MCP，并配置 Secrets。
+详细说明：`tools/feishu-doc-mcp/RECONNECT.md`

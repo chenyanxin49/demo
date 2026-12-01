@@ -6,7 +6,7 @@
       "env": {
         "FEISHU_APP_ID": "${env:FEISHU_APP_ID}",
         "FEISHU_APP_SECRET": "${env:FEISHU_APP_SECRET}",
-        "FEISHU_LARK_MCP_EXTRA_ARGS": "${env:FEISHU_LARK_MCP_EXTRA_ARGS}",
+        "FEISHU_LARK_MCP_OAUTH": "1",
         "NPM_CONFIG_PREFIX": ""
       }
     },

@@ -8,20 +8,7 @@
       "env": {
         "FEISHU_APP_ID": "cli_xxx",
         "FEISHU_APP_SECRET": "xxx",
-        "NPM_CONFIG_PREFIX": ""
-      }
-    },
-    "feishu-doc-mcp": {
-      "command": "bash",
-      "args": [
-        "/ABSOLUTE/PATH/TO/demo/tools/feishu-doc-mcp/run.sh"
-      ],
-      "env": {
-        "FEISHU_APP_ID": "cli_xxx",
-        "FEISHU_APP_SECRET": "xxx",
-        "FEISHU_USER_ACCESS_TOKEN": "",
-        "FEISHU_TOKEN_MODE": "auto",
-        "FEISHU_DOMAIN": "https://open.feishu.cn",
+        "FEISHU_LARK_MCP_OAUTH": "1",
         "NPM_CONFIG_PREFIX": ""
       }
     }
