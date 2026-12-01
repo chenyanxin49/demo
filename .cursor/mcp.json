@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "lark-mcp": {
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/scripts/feishu-mcp.sh"
+      ]
+    }
+  }
+}

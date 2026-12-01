@@ -1,6 +1,11 @@
 /target/
 !.mvn/wrapper/maven-wrapper.jar
 
+### Local secrets / Feishu MCP ###
+.env
+.env.local
+*.pem
+
 ### STS ###
 .apt_generated
 .classpath
