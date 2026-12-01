@@ -1,6 +1,13 @@
 /target/
 !.mvn/wrapper/maven-wrapper.jar
 
+### Node / MCP ###
+node_modules/
+tools/**/node_modules/
+.env
+.env.*
+!.env.example
+
 ### STS ###
 .apt_generated
 .classpath

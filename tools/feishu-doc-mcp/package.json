@@ -1,0 +1,21 @@
+{
+  "name": "feishu-doc-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Feishu/Lark MCP server that correctly opens wiki and docx documents",
+  "bin": {
+    "feishu-doc-mcp": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node ./src/index.js",
+    "test": "node --test ./test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.12.1",
+    "zod": "3.25.67"
+  }
+}
