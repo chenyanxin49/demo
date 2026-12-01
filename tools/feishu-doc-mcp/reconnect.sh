@@ -29,11 +29,17 @@ if [[ "$CODE" != "0" ]]; then
 fi
 echo "OK：tenant_access_token 获取成功"
 
-echo "==> 2/3 检查项目 MCP 配置"
+echo "==> 2/3 检查项目 MCP / 启动器"
 if [[ -f "$ROOT/../../.cursor/mcp.json" ]]; then
   echo "OK：找到 .cursor/mcp.json"
 else
   echo "WARN：未找到 .cursor/mcp.json"
+fi
+if [[ -x "$ROOT/launch-lark-mcp.sh" && -x "$ROOT/run.sh" ]]; then
+  echo "OK：Cursor 升级规避启动器已就绪"
+else
+  echo "WARN：启动器缺少可执行权限，尝试 chmod +x"
+  chmod +x "$ROOT/launch-lark-mcp.sh" "$ROOT/run.sh" "$ROOT/generate-global-mcp.sh" || true
 fi
 
 DO_LOGIN="${1:-}"

@@ -1,5 +1,16 @@
 {
   "mcpServers": {
+    "lark-mcp": {
+      "command": "bash",
+      "args": [
+        "/ABSOLUTE/PATH/TO/demo/tools/feishu-doc-mcp/launch-lark-mcp.sh"
+      ],
+      "env": {
+        "FEISHU_APP_ID": "cli_xxx",
+        "FEISHU_APP_SECRET": "xxx",
+        "NPM_CONFIG_PREFIX": ""
+      }
+    },
     "feishu-doc-mcp": {
       "command": "bash",
       "args": [
@@ -8,27 +19,11 @@
       "env": {
         "FEISHU_APP_ID": "cli_xxx",
         "FEISHU_APP_SECRET": "xxx",
-        "FEISHU_USER_ACCESS_TOKEN": "u-xxx",
+        "FEISHU_USER_ACCESS_TOKEN": "",
         "FEISHU_TOKEN_MODE": "auto",
-        "FEISHU_DOMAIN": "https://open.feishu.cn"
+        "FEISHU_DOMAIN": "https://open.feishu.cn",
+        "NPM_CONFIG_PREFIX": ""
       }
-    },
-    "lark-mcp": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@larksuiteoapi/lark-mcp",
-        "mcp",
-        "-a",
-        "cli_xxx",
-        "-s",
-        "xxx",
-        "--oauth",
-        "--token-mode",
-        "user_access_token",
-        "-t",
-        "preset.doc.default,docx.v1.document.rawContent,wiki.v2.space.getNode,wiki.v1.node.search,docx.builtin.search"
-      ]
     }
   }
 }
