@@ -8,13 +8,18 @@
 本仓库提供：
 
 1. `tools/feishu-doc-mcp`：本地 MCP（`open_feishu_doc` / `resolve_feishu_doc`），自动处理 wiki→docx
-2. `.cursor/mcp.json`：项目级新配置 = `feishu-doc-mcp` + 官方 `lark-mcp`（`--oauth` + `user_access_token` + 文档工具）
-3. `.cursor/mcp.global.example.json`：可粘贴到本机 `~/.cursor/mcp.json` 的模板
+2. `.cursor/mcp.json`：只额外提供 `feishu-doc-mcp`（**不会覆盖**你原来可用的全局 `lark-mcp`）
+3. `.cursor/mcp.lark-restored.example.json`：旧版 `lark-mcp` + 新 `feishu-doc-mcp` 并存模板
 4. `.cursor/mcp.cloud.example.json`：Cloud Agent HTTP MCP 模板
 
-### 本地 Cursor（把旧配置迁到新方法）
+### 为什么「原来可用，今天更新后用不了」
 
-旧配置通常是：
+npm 包 `@larksuiteoapi/lark-mcp` 今天没有发新版（仍是 0.5.1）。  
+真正的原因是：项目里一度写入了会覆盖旧配置的 `.cursor/mcp.json`，把原来写死的 `-a/-s` 改成了未设置的 `${env:FEISHU_APP_ID}`，并强制 `--oauth --token-mode user_access_token`。环境变量为空、又没重新 login 时，`lark-mcp` 就会直接起不来/鉴权失败。
+
+当前已改回：项目 MCP **只加** `feishu-doc-mcp`，不再改写你的 `lark-mcp`。
+
+若本机仍异常，把 `~/.cursor/mcp.json` 恢复成：
 
 ```json
 {
@@ -27,18 +32,7 @@
 }
 ```
 
-改为使用本仓库 `.cursor/mcp.json`（已按新方法写好），并导出原 App 凭证：
-
-```bash
-export FEISHU_APP_ID=cli_xxx          # 用你旧 mcp.json 里的 -a
-export FEISHU_APP_SECRET=xxx          # 用你旧 mcp.json 里的 -s
-npx -y @larksuiteoapi/lark-mcp login -a "$FEISHU_APP_ID" -s "$FEISHU_APP_SECRET"
-```
-
-应用需开通（用户身份优先）：`docx:document` / `docx:document:readonly`、`wiki:wiki` / `wiki:wiki:readonly`。  
-重定向 URL 增加：`http://localhost:3000/callback`。
-
-打开知识库文档时优先用工具：`open_feishu_doc`。
+打开知识库文档时优先用：`open_feishu_doc`。
 
 ### Cloud Agent
 
